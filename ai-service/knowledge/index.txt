@@ -1,0 +1,2 @@
+# Copy of the approved guide for RAG ingest
+# See hajj-umrah-guide.md for the full Arabic text.

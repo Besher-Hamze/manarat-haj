@@ -1,0 +1,49 @@
+# dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pub-cache/
+.pub/
+
+# secrets
+.env
+.env.local
+.env.*.local
+*.pem
+google-services.json
+GoogleService-Info.plist
+
+# builds & caches
+dist/
+build/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
+
+# Flutter generated / machine-local
+**/windows/flutter/ephemeral/
+**/linux/flutter/ephemeral/
+**/macos/Flutter/ephemeral/
+**/android/.gradle/
+**/android/.cxx/
+**/android/local.properties
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+
+# runtime data
+/uploads/
+/backend/uploads/
+/ai-service/chroma/
+*.sqlite3
+*.sqlite
