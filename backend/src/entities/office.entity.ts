@@ -14,6 +14,7 @@ import { Package } from './package.entity';
 import { Hotel } from './hotel.entity';
 import { Flight } from './flight.entity';
 import { Booking } from './booking.entity';
+import { Review } from './review.entity';
 
 @Entity('offices')
 export class Office {
@@ -71,6 +72,9 @@ export class Office {
 
   @OneToMany(() => Booking, (b) => b.office)
   bookings: Booking[];
+
+  @OneToMany(() => Review, (r) => r.office)
+  reviews: Review[];
 
   @CreateDateColumn()
   createdAt: Date;

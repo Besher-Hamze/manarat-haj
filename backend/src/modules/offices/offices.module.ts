@@ -7,10 +7,11 @@ import { Hotel } from '../../entities/hotel.entity';
 import { Flight } from '../../entities/flight.entity';
 import { OfficesService } from './offices.service';
 import { OfficesController } from './offices.controller';
+import { ReviewsModule } from '../reviews/reviews.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Office, User, Package, Hotel, Flight]), forwardRef(() => NotificationsModule)],
+  imports: [TypeOrmModule.forFeature([Office, User, Package, Hotel, Flight]), forwardRef(() => NotificationsModule), ReviewsModule],
   providers: [OfficesService],
   controllers: [OfficesController],
   exports: [OfficesService],

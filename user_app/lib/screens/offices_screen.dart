@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/api.dart';
 import '../core/theme.dart';
 import '../widgets/ui.dart';
+import '../widgets/reviews.dart';
 import 'office_profile_screen.dart';
 
 class OfficesScreen extends StatefulWidget {
@@ -137,6 +138,8 @@ class OfficeCard extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(office['name'] ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w900, color: ManaratTheme.ink)),
                       Text(office['city'] ?? '', style: const TextStyle(color: ManaratTheme.mute, fontSize: 12)),
+                      const SizedBox(height: 2),
+                      RatingBadge(average: (office['ratingAverage'] as num?) ?? 0, count: (office['ratingCount'] as num?)?.toInt() ?? 0),
                     ]),
                   ),
                 ],

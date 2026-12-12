@@ -108,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                       SizedBox(
-                        height: 168,
+                        height: 184,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
                           itemCount: offices.length,

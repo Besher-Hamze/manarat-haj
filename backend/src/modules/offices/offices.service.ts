@@ -12,6 +12,7 @@ import { Hotel } from '../../entities/hotel.entity';
 import { Flight } from '../../entities/flight.entity';
 import { OfficeStatus, PackageStatus, UserRole, NotificationType } from '../../common/enums';
 import { NotificationsService } from '../notifications/notifications.service';
+import { ReviewsService } from '../reviews/reviews.service';
 
 @Injectable()
 export class OfficesService {
@@ -22,6 +23,7 @@ export class OfficesService {
     @InjectRepository(Hotel) private hotels: Repository<Hotel>,
     @InjectRepository(Flight) private flights: Repository<Flight>,
     private notifications: NotificationsService,
+    private reviews: ReviewsService,
   ) {}
 
   findAll(status?: OfficeStatus) {
@@ -48,7 +50,7 @@ export class OfficesService {
     });
     if (!offices.length) return [];
     const ids = offices.map((o) => o.id);
-    const [pkgRows, placeRows, flightRows] = await Promise.all([
+    const [pkgRows, placeRows, flightRows, ratings] = await Promise.all([
       this.packages
         .createQueryBuilder('p')
         .select('p.officeId', 'officeId')
@@ -71,6 +73,7 @@ export class OfficesService {
         .where('f.officeId IN (:...ids)', { ids })
         .groupBy('f.officeId')
         .getRawMany(),
+      this.reviews.summaries(ids),
     ]);
     const toMap = (rows: { officeId: string; count: string }[]) =>
       new Map(rows.map((r) => [r.officeId, Number(r.count)]));
@@ -89,6 +92,8 @@ export class OfficesService {
       packagesCount: pkgs.get(o.id) || 0,
       placesCount: places.get(o.id) || 0,
       flightsCount: flights.get(o.id) || 0,
+      ratingAverage: ratings.get(o.id)?.average || 0,
+      ratingCount: ratings.get(o.id)?.count || 0,
     }));
   }
 
@@ -100,6 +105,7 @@ export class OfficesService {
     if (!office) throw new NotFoundException('المكتب غير موجود أو غير معتمد');
     const published = (office.packages || []).filter((p) => p.status === PackageStatus.PUBLISHED);
     const places = office.hotels || [];
+    const rating = await this.reviews.summary(office.id);
     return {
       id: office.id,
       name: office.name,
@@ -113,6 +119,8 @@ export class OfficesService {
       packagesCount: published.length,
       placesCount: places.length,
       flightsCount: (office.flights || []).length,
+      ratingAverage: rating.average,
+      ratingCount: rating.count,
       packages: published,
       hotels: places.filter((p) => (p.kind || 'HOTEL') === 'HOTEL'),
       restaurants: places.filter((p) => p.kind === 'RESTAURANT'),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/api.dart';
 import '../core/theme.dart';
 import '../widgets/ui.dart';
+import '../widgets/reviews.dart';
 import 'hotel_details.dart';
 import 'package_details.dart';
 import 'thread_screen.dart';
@@ -17,7 +18,7 @@ class _OfficeProfileScreenState extends State<OfficeProfileScreen> with SingleTi
   Map<String, dynamic>? office;
   bool loading = true;
   String? error;
-  late final tabs = TabController(length: 5, vsync: this);
+  late final tabs = TabController(length: 6, vsync: this);
 
   @override
   void initState() {
@@ -66,7 +67,7 @@ class _OfficeProfileScreenState extends State<OfficeProfileScreen> with SingleTi
         headerSliverBuilder: (_, __) => [
           SliverAppBar(
             pinned: true,
-            expandedHeight: 198,
+            expandedHeight: 218,
             backgroundColor: ManaratTheme.forestDark,
             iconTheme: const IconThemeData(color: Colors.white),
             flexibleSpace: FlexibleSpaceBar(
@@ -80,6 +81,11 @@ class _OfficeProfileScreenState extends State<OfficeProfileScreen> with SingleTi
                   children: [
                     Text(o['name'] ?? '', style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
                     Text('${o['city'] ?? ''} • ${o['address'] ?? ''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFE5E7EB))),
+                    const SizedBox(height: 4),
+                    GestureDetector(
+                      onTap: () => tabs.animateTo(5),
+                      child: RatingBadge(average: (o['ratingAverage'] as num?) ?? 0, count: (o['ratingCount'] as num?)?.toInt() ?? 0, light: true),
+                    ),
                     const SizedBox(height: 8),
                     Text(o['description'] ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white70, fontSize: 13)),
                   ],
@@ -100,6 +106,7 @@ class _OfficeProfileScreenState extends State<OfficeProfileScreen> with SingleTi
                 Tab(text: 'مطاعم (${restaurants.length})'),
                 Tab(text: 'أماكن (${places.length})'),
                 Tab(text: 'رحلات (${flights.length})'),
+                Tab(text: 'التقييمات (${o['ratingCount'] ?? 0})'),
               ],
             ),
           ),
@@ -112,6 +119,7 @@ class _OfficeProfileScreenState extends State<OfficeProfileScreen> with SingleTi
             _list(restaurants, empty: 'لا مطاعم بعد', builder: (h) => _place(h)),
             _list(places, empty: 'لا أماكن إضافية بعد', builder: (h) => _place(h)),
             _list(flights, empty: 'لا رحلات مربوطة', builder: (f) => _flight(f)),
+            OfficeReviewsTab(officeId: widget.id, onChanged: _refreshRating),
           ],
         ),
       ),
@@ -131,6 +139,17 @@ class _OfficeProfileScreenState extends State<OfficeProfileScreen> with SingleTi
         ),
       ),
     );
+  }
+
+  /// تحديث ملخص التقييم في الرأس بعد إضافة/تعديل تقييم، دون إعادة تحميل الصفحة كاملة.
+  Future<void> _refreshRating() async {
+    try {
+      final res = await ApiClient.instance.dio.get('/offices/public/${widget.id}');
+      final fresh = Map<String, dynamic>.from(res.data);
+      if (mounted) {
+        setState(() => office = {...?office, 'ratingAverage': fresh['ratingAverage'], 'ratingCount': fresh['ratingCount']});
+      }
+    } catch (_) {}
   }
 
   Widget _list(List items, {required String empty, required Widget Function(Map<String, dynamic>) builder}) {

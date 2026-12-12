@@ -1,10 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from './auth';
-import { Building2, FolderTree, Gauge, LayoutDashboard, LogOut, Newspaper, Users } from 'lucide-react';
+import { Building2, FolderTree, Gauge, LayoutDashboard, LogOut, Newspaper, Star, Users } from 'lucide-react';
 
 const links = [
   { to: '/', label: 'لوحة المعلومات', icon: LayoutDashboard },
   { to: '/offices', label: 'المكاتب', icon: Building2 },
+  { to: '/reviews', label: 'التقييمات', icon: Star },
   { to: '/users', label: 'المستخدمون', icon: Users },
   { to: '/categories', label: 'التصنيفات', icon: FolderTree },
   { to: '/content', label: 'المحتوى', icon: Newspaper },

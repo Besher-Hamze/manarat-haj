@@ -115,3 +115,7 @@ flutter run -d windows --dart-define=API_URL=http://localhost:3000/api
 - `POST /api/chat/ask`
 - `GET /api/stats` — للمدير
 - `PATCH /api/offices/:id/review` — قبول/رفض/إيقاف مكتب
+- `GET /api/reviews/office/:officeId` — تقييمات مكتب (المتوسط والتوزيع والتعليقات)
+- `PUT /api/reviews/office/:officeId` — إضافة/تعديل تقييم الحاج (نجوم 1–5 وتعليق) بعد قبول حجزه لدى المكتب
+- `PATCH /api/reviews/:id/reply` — ردّ المكتب على تقييم
+- `DELETE /api/reviews/:id` — حذف التقييم (صاحبه أو المدير)

@@ -8,6 +8,7 @@ import Users from './pages/Users';
 import Categories from './pages/Categories';
 import ContentPage from './pages/Content';
 import Monitor from './pages/Monitor';
+import Reviews from './pages/Reviews';
 
 function Guard({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="users" element={<Users />} />
         <Route path="categories" element={<Categories />} />
         <Route path="content" element={<ContentPage />} />
+        <Route path="reviews" element={<Reviews />} />
         <Route path="monitor" element={<Monitor />} />
       </Route>
     </Routes>

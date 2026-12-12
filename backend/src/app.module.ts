@@ -15,6 +15,7 @@ import { ChatModule } from './modules/chat/chat.module';
 import { MessagesModule } from './modules/messages/messages.module';
 import { StatsModule } from './modules/stats/stats.module';
 import { SeedModule } from './database/seed.module';
+import { ReviewsModule } from './modules/reviews/reviews.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
 import { HealthController } from './modules/health.controller';
 import * as entities from './entities';
@@ -50,6 +51,7 @@ import * as entities from './entities';
     StatsModule,
     SeedModule,
     UploadsModule,
+    ReviewsModule,
   ],
   controllers: [HealthController],
 })

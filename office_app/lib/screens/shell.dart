@@ -9,6 +9,7 @@ import 'hotels_screen.dart';
 import 'flights_screen.dart';
 import 'bookings_screen.dart';
 import 'messages_screen.dart';
+import 'reviews_screen.dart';
 
 class Shell extends StatefulWidget {
   const Shell({super.key});
@@ -23,7 +24,7 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) {
     final office = context.watch<Session>().office;
     final pending = office != null && office['status'] != 'APPROVED';
-    final pages = const [PackagesScreen(), HotelsScreen(), FlightsScreen(), BookingsScreen(), MessagesScreen()];
+    final pages = const [PackagesScreen(), HotelsScreen(), FlightsScreen(), BookingsScreen(), MessagesScreen(), ReviewsScreen()];
     return Scaffold(
       appBar: AppBar(
         title: Text(office?['name'] ?? 'المكتب'),
@@ -65,6 +66,7 @@ class _ShellState extends State<Shell> {
                 NavigationDestination(icon: Icon(Icons.flight_outlined), label: 'رحلات'),
                 NavigationDestination(icon: Icon(Icons.assignment_outlined), label: 'حجوزات'),
                 NavigationDestination(icon: Icon(Icons.support_agent_outlined), selectedIcon: Icon(Icons.support_agent), label: 'العملاء'),
+                NavigationDestination(icon: Icon(Icons.star_outline_rounded), selectedIcon: Icon(Icons.star_rounded), label: 'التقييمات'),
               ],
             ),
     );

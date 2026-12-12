@@ -9,3 +9,4 @@ export { BookingDocument } from './booking-document.entity';
 export { Notification } from './notification.entity';
 export { Message } from './message.entity';
 export { Content } from './content.entity';
+export { Review } from './review.entity';
