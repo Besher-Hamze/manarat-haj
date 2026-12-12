@@ -87,10 +87,10 @@ call ".venv\Scripts\activate.bat"
 python -c "import fastapi,langchain,chromadb,sentence_transformers" 2>nul
 if errorlevel 1 (
   echo تثبيت مكتبات الذكاء الاصطناعي — قد يستغرق عدة دقائق في المرة الأولى...
-  pip install -r requirements.txt
+  python -m pip install -r requirements.txt
 )
 echo تشغيل المساعد الذكي...
-uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 pause
 exit /b 0
 

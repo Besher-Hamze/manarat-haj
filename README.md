@@ -51,8 +51,8 @@ npm run start:dev
 cd ai-service
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload --port 8000
 ```
 
 4. لوحة الإدارة:
